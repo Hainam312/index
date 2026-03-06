@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng 8/3</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+/* hiệu ứng hoa rơi */
+.falling-flower{
+position:fixed;
+top:-10px;
+color:#ff69b4;
+font-size:20px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+h1{
+    color:#e91e63;
+
+}
+
+
+
+.slideshow{
+width:500px;
+height:300px;
+margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+border-radius:10px;
+position:relative;
+}
+
+.slideshow img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+display:none;
+}
+
+.slideshow img.active{
+display:block;
+}
+</style>
+</head>
+<div id="flowers"></div>
+<body>
+
+<div class="container">
+    <h1>🌸 Chúc Mừng Ngày 8/3 🌸</h1>
+
+    <div class="slideshow">
+        <img src="c:\Users\HAI NAM\Downloads\pic.png" class="active">
+        <img src="c:\Users\HAI NAM\Downloads\pic2.png">
+        <img src="c:\Users\HAI NAM\Downloads\uia.gif">
+        <img src="c:\Users\HAI NAM\Downloads\pic3.png">
+    </div>
+
+    <p class="message">
+        Chúc bạn luôn xinh đẹp, hạnh phúc và gặp nhiều may mắn trong cuộc sống! 💖
+    </p>
+</div>
+
+<script>
+let index = 0;
+let images = document.querySelectorAll(".slideshow img");
+
+setInterval(function(){
+    images[index].classList.remove("active");
+
+    index++;
+    if(index >= images.length){
+        index = 0;
+    }
+
+    images[index].classList.add("active");
+},3500);
+
+</script>
+    
+
+<script>
+
+function createFlower(){
+
+let flower=document.createElement("div");
+flower.className="falling-flower";
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},5000);
+
+}
+
+setInterval(createFlower,300);
+
+</script>
+
+</body>
